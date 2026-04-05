@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borrow-service
+  namespace: zoutil
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: borrow-service
+  template:
+    metadata:
+      labels:
+        app: borrow-service
+    spec:
+      serviceAccountName: borrow-service-sa
+      automountServiceAccountToken: false
+      containers:
+        - name: borrow-service
+          image: wixiii/zoutil-borrow-service:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 2023
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql:3306/zoutil_borrow_db
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_BORROW_SERVICE_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_BORROW_SERVICE_PASSWORD

@@ -1,0 +1,90 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: zoutil-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./infra/docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - zoutil-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build: ./services/user-service
+    container_name: user-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "2021:2021"
+    networks:
+      - zoutil-net
+
+  tool-service:
+    build: ./services/tool-service
+    container_name: tool-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+    ports:
+      - "2022:2022"
+    networks:
+      - zoutil-net
+
+  borrow-service:
+    build: ./services/borrow-service
+    container_name: borrow-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+      tool-service:
+        condition: service_started
+    ports:
+      - "2023:2023"
+    networks:
+      - zoutil-net
+
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: api-gateway
+    depends_on:
+      user-service:
+        condition: service_started
+      tool-service:
+        condition: service_started
+      borrow-service:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    networks:
+      - zoutil-net
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    depends_on:
+      api-gateway:
+        condition: service_started
+    ports:
+      - "3000:80"
+    networks:
+      - zoutil-net
+
+volumes:
+  mysql_data:
+
+networks:
+  zoutil-net:
+    driver: bridge

@@ -1,0 +1,34 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+target/
+
+# TLS certificates (local dev)
+*.pem
+*-key.pem
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+
+# Env
+.env
+
+# Docker
+*.tar
+
+# HTTP client
+.idea/httpRequests/
+
+# Docs for now
+docs/
+monolith-reference/

@@ -1,0 +1,144 @@
+.body-emprunt-attente{
+    padding: 20px 40px;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.6);
+    width: 90%;
+    margin: auto;
+    border-radius: 25px;
+    margin-top: 15px;
+    max-width: 1200px;
+    border-top: 4px solid #283618;
+}
+
+.body-emprunt-attente h1{
+    color: #283618;
+    font-size: 27px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.tool-info h3{
+    color: var(--main-color);
+}
+
+.emprunt-details p {
+    color: var(--main-color);
+}
+
+.pagination-container-emprunt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(40, 54, 24, 0.1);
+}
+/* Styles responsive pour la pagination */
+@media (max-width: 768px) {
+    .pagination-container-emprunt {
+        margin-top: 30px;
+        gap: 10px;
+    }
+}
+
+.retour-emprunt-container {
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.emprunt-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.emprunt-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.outil-icon {
+    color: #666;
+}
+
+.emprunt-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.emprunt-details {
+    margin-bottom: 20px;
+}
+
+.emprunt-details p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.statut-en-cours {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.btn-retour {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    width: 100%;
+    justify-content: center;
+    transition: background-color 0.3s;
+}
+
+.btn-retour:hover:not(:disabled) {
+    background: #45a049;
+}
+
+.btn-retour:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-weight: 500;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}

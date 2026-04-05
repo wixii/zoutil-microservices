@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: zoutil-ingress
+  namespace: zoutil
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "40m"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - zoutil.local
+      secretName: zoutil-tls
+  rules:
+    - host: zoutil.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api-gateway
+                port:
+                  number: 8080

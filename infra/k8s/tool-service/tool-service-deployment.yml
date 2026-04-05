@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tool-service
+  namespace: zoutil
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tool-service
+  template:
+    metadata:
+      labels:
+        app: tool-service
+    spec:
+      serviceAccountName: tool-service-sa
+      automountServiceAccountToken: false
+      containers:
+        - name: tool-service
+          image: wixiii/zoutil-tool-service:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 2022
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql:3306/zoutil_tool_db
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_TOOL_SERVICE_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_TOOL_SERVICE_PASSWORD

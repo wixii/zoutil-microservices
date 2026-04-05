@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+.ajou-outils{
+    font-family: 'Manrope', sans-serif;
+}
+
+.container-texte-outils{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: calc(var(--spacing-unit) * -2);
+}
+
+.container-texte-outils .titre{
+    color: #283618;
+    font-size: 35px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 10px;
+    margin: 0;
+}
+
+.container-texte-outils .sous-titre{
+    color: #283618;
+    font-size: 17px;
+    letter-spacing: 3.84px;
+    width: 60%;
+    line-height: 30px;
+    font-weight: 200;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.container-form-ajout{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 35px;
+    height: fit-content;
+}
+
+.container-form-ajout .form-ajout-gauche{
+    display: flex;
+    border: var(--main-color) 2px solid;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 350px;
+    border-radius: 25px;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.container-form-ajout .info-format{
+    font-size: 12px;
+    color: #444444;
+    margin-top: 25px;
+}
+
+.container-form-ajout .form-ajout-droite {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: -30px;
+}
+.container-form-ajout .form-ajout-droite .btn-form-droite {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--main-color);
+    color: var(--text-color);
+    font-weight: 800;
+    border-radius: 25px;
+    padding: 10px;
+    margin-top: 10px;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.container-form-ajout .form-ajout-droite .btn-form-droite p {
+    margin: 0;
+}
+
+.form-droite-nom ,.form-droite-desc{
+    text-align: left;
+    font-weight: bold;
+    gap: 5px;
+}
+
+.retour{
+    margin-top: 80px;
+    margin-left: 30px;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    flex-direction: row;
+    color: #444444;
+    font-size: 12px;
+}
+
+.container-form-ajout .form-ajout-droite .input-form-ajout-titre,
+.container-form-ajout .form-ajout-droite .input-form-ajout-desc{
+    border-radius: 25px;
+    width: 250px;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--main-color);
+}
+
+
+.container-form-ajout .form-ajout-droite .input-form-ajout-titre{
+    padding: 10px;
+}
+
+.container-form-ajout .form-ajout-droite .input-form-ajout-desc{
+    padding: 30px 10px;
+}
+
+.icon-add-photo{
+    align-self: center;
+    color: var(--main-color);
+}
+
+
+.btn-remove-img{
+    all: unset;
+    cursor: pointer;
+    padding: 0px 5px;
+    background-color: #b30909;
+    color: var(--text-color);
+    font-weight: 1000;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+}
+
+.nom-fichier{
+    margin: 0px;
+    font-size: 12px;
+    color: #444444;
+    font-style: italic;
+}
+
+.desc-textarea {
+    width: 270px;
+    padding: 12px;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--main-color);    border-radius: 25px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 75px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.desc-textarea:focus {
+    outline: none;
+    border-color: #283618;
+}
+
+.desc-textarea::placeholder {
+    color: #999;
+}
+
+@media (max-width: 700px) {
+    .container-form-ajout{
+        flex-direction: column;
+        gap: 60px;
+    }
+}

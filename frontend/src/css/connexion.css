@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Définition de variables pour faciliter l'ajustement */
+    --main-color: #283618;
+    --text-color: #fff;
+    --spacing-unit: 1vw;
+    --spacing-unit-height: 1vh;
+}
+
+.connexion {
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+}
+
+.font-inscription, .font-connexion {
+    background-image: url('../assets/image/bg-inscription.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh; /* Hauteur égale à la hauteur de la fenêtre */
+    width: 100%;   /* Largeur complète */
+    background-color: rgba(40, 54, 24, 0.25); /* Vert avec opacité 25% */
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+
+.green-overlay {
+    position: absolute;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    background-color: rgba(40, 54, 24, 0.38); /* Vert avec opacité 25% */
+    width: 100%;
+    height: 100vh;
+    pointer-events: none; /* Permet de cliquer à travers le filtre */
+}
+
+.container-inscription, .container-connexion{
+    font-family: 'Manrope', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.btn-retour{
+    position: absolute;
+    margin-left: calc(var(--spacing-unit) * 1.8);
+    margin-top: calc(var(--spacing-unit-height) * 1);
+    z-index: 10;
+}
+
+.container-connexion-retour, .container-inscription-retour{
+    margin-top: 30px;
+    margin-left: 20px;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    flex-direction: row;
+    color: #fff;
+    font-size: calc(var(--spacing-unit) * 1);
+}
+
+.zone-texte{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.container-inscription .zone-texte .titre,
+.container-connexion .zone-texte .titre{
+    color: #ffffff;
+    font-size: calc(var(--spacing-unit) * 3);
+    font-weight: 800;
+    margin-top: calc(var(--spacing-unit-height) * 4);
+    text-align: left;
+    width: 150%;
+    align-self: flex-start;
+    padding: 0;
+}
+
+.container-inscription .zone-texte .sous-titre,
+.container-connexion .zone-texte .sous-titre{
+    color: #ffffff;
+    font-size: calc(var(--spacing-unit) * 2);
+    font-weight: 500;
+    margin-top: calc(var(--spacing-unit-height) * 0.4);
+    text-align: left;
+    width: 150%;
+    align-self: flex-start;
+    margin-bottom: 5px;
+}
+
+.container-formulaire {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing-unit) * 2);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 15px;
+    background-color: rgba(119, 119, 119, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(40, 54, 24, 0.25);
+    padding: 20px;
+}
+
+.container-formulaire .titre-connexion{
+    color: #ffffff;
+    font-size: calc(var(--spacing-unit) * 2);
+    font-weight: 650;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.formulaire-inscription, .formulaire-connexion{
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-unit-height) * 2);
+    width: 100%;
+    align-items: center;
+}
+
+.form-group-connexion {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.form-group-connexion input {
+    width: 90%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+    color: white;
+    font-size: 16px;
+    padding: 8px 0;
+    outline: none;
+    font-family: 'Manrope', sans-serif;
+}
+
+.form-group-connexion input::placeholder {
+    color: rgb(255, 255, 255);
+    opacity: 1;
+    font-weight: 700;
+}
+
+.form-group-connexion input:-webkit-autofill,
+.form-group-connexion input:-webkit-autofill:hover,
+.form-group-connexion input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+    transition: background-color 5000s ease-in-out 0s;
+    -webkit-text-fill-color: white;
+}
+
+.form-group-connexion input:focus {
+    border-bottom: 2px solid white;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    width: 60%;
+    margin-top: 10px;
+}
+
+.form-actions button {
+    all: unset;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+
+.form-actions {
+    background-color: #606C38;
+    color: #fff;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 16px;
+    border: 1px solid #606C38;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.6);
+}
+
+.form-actions:hover{
+    background-color: #fff;
+    color: #283618;
+    border: 1px solid #283618;
+}
+
+.form-links {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.form-links a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.text-bold {
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.text-bold:hover {
+    color: #606C38;
+}
+
+.erreur-message{
+   color: red;
+    font-family: 'Manrope', sans-serif;
+    font-size: calc(var(--spacing-unit) * 1.2);
+}
+
+.contenue{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.status-message{
+    color: #ffffff;
+    text-align: center;
+    margin: 10px 0;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+}
+
+.success {
+    color: #606C38;
+}
+
+.error {
+    color: #FF5252;
+}
+
+.password-input-container {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password-button {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.toggle-password-button:hover {
+    color: #606C38;
+}
+
+/* Règles pour les appareils mobiles */
+@media screen and (max-width: 768px) {
+    .container-inscription .zone-texte .titre,
+    .container-connexion .zone-texte .titre{
+        font-size: 24px;
+        margin-top: 60px;
+    }
+
+    .container-inscription .zone-texte .sous-titre,
+    .container-connexion .zone-texte .sous-titre{
+        font-size: 18px;
+    }
+
+    .btn-retour {
+        margin-left: 15px;
+        margin-top: 15px;
+    }
+
+    .container-formulaire {
+        padding: 15px;
+        width: 90%;
+    }
+
+    .container-formulaire .titre-connexion {
+        font-size: 20px;
+    }
+
+    .form-group-connexion input {
+        font-size: 16px;
+    }
+
+    .form-actions {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .form-links a {
+        font-size: 14px;
+    }
+}
+
+/* Règles pour les très petits écrans */
+@media screen and (max-width: 375px) {
+    .container-inscription .zone-texte .titre,
+    .container-connexion .zone-texte .titre{
+        font-size: 22px;
+    }
+
+    .container-inscription .zone-texte .sous-titre,
+    .container-connexion .zone-texte .sous-titre{
+        font-size: 16px;
+    }
+
+    .container-formulaire .titre-connexion {
+        font-size: 18px;
+    }
+
+    .form-group-connexion input {
+        font-size: 14px;
+    }
+
+    .form-actions {
+        font-size: 14px;
+    }
+}
+
+/* Gérer les problèmes d'orientation du mobile */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .container-inscription .zone-texte .titre,
+    .container-connexion .zone-texte .titre{
+        margin-top: 40px;
+        font-size: 20px;
+    }
+
+    .container-inscription .zone-texte .sous-titre,
+    .container-connexion .zone-texte .sous-titre{
+        font-size: 16px;
+        margin-top: 5px;
+    }
+
+    .container-formulaire {
+        padding: 10px;
+    }
+
+    .form-group-connexion {
+        margin-bottom: 10px;
+    }
+
+    .erreur-message{
+        color: red;
+        font-family: 'Manrope', sans-serif;
+        font-size: calc(var(--spacing-unit) * 1.5);
+    }
+}

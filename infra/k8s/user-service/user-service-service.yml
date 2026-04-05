@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: zoutil
+spec:
+  selector:
+    app: user-service
+  ports:
+    - port: 2021
+      targetPort: 2021
+  type: ClusterIP
